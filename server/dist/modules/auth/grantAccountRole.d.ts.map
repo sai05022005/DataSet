@@ -1,0 +1,1 @@
+{"version":3,"file":"grantAccountRole.d.ts","sourceRoot":"","sources":["../../../src/modules/auth/grantAccountRole.ts"],"names":[],"mappings":"AAGA,OAAO,EAAE,QAAQ,EAAE,MAAM,sBAAsB,CAAC;AAEhD,wBAAgB,gBAAgB,CAC9B,KAAK,EAAE,MAAM,EACb,IAAI,EAAE,QAAQ,CAAC,KAAK,GACnB,OAAO,CAAC;IAAE,EAAE,EAAE,MAAM,CAAC;IAAC,KAAK,EAAE,MAAM,CAAC;IAAC,IAAI,EAAE,QAAQ,CAAC,KAAK,CAAA;CAAE,CAAC,CAc9D"}

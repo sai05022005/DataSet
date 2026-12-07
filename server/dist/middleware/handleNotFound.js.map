@@ -1,0 +1,1 @@
+{"version":3,"file":"handleNotFound.js","sourceRoot":"","sources":["../../src/middleware/handleNotFound.ts"],"names":[],"mappings":";;AAEA,wCAOC;AAPD,SAAgB,cAAc,CAC1B,GAAY,EAAE,GAAa;IAE3B,OAAO,GAAG,CAAC,MAAM,CAAC,GAAG,CAAC,CAAC,IAAI,CAAC;QACxB,IAAI,EAAE,oBAAoB;QAC1B,OAAO,EAAE,SAAS,GAAG,CAAC,WAAW,aAAa;KACjD,CAAC,CAAC;AACP,CAAC"}

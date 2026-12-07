@@ -1,0 +1,1 @@
+{"version":3,"file":"authorizeRoles.d.ts","sourceRoot":"","sources":["../../src/middleware/authorizeRoles.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,YAAY,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAE1D,wBAAgB,cAAc,CAAC,GAAG,YAAY,EAAE,MAAM,EAAE,IAC9C,KAAK,OAAO,EAAE,KAAK,QAAQ,EAAE,MAAM,YAAY,+CAwBxD"}

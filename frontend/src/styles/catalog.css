@@ -1,0 +1,37 @@
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 292px; isolation: isolate; padding: clamp(24px, 6vw, 70px); background: var(--green); color: #f8f8e9; border-radius: 18px; }
+.hero-copy { z-index: 1; }
+.hero h1 { font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; letter-spacing: -.075em; line-height: .95; }
+.hero p { max-width: 28rem; margin-top: 18px; color: #d9e5cc; }
+.hero-art { position: absolute; inset: 0 0 0 auto; width: 38%; overflow: hidden; background: radial-gradient(ellipse at 100% 100%, #4d672e 0%, transparent 68%); pointer-events: none; }
+.hero-art span { position: absolute; width: 58%; aspect-ratio: 1; border: 1px solid #b0c681; border-radius: 12%; transform: rotate(-20deg) skew(10deg); top: 10%; left: 19%; }
+.hero-art span:nth-child(2) { top: 27%; left: 29%; opacity: .75; }
+.hero-art span:nth-child(3) { top: 44%; left: 39%; opacity: .45; }
+.catalog-head { margin: 0 0 20px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+
+.catalog-head h2 { font-size: clamp(1.65rem, 4vw, 2.35rem); letter-spacing: -.06em; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.filters input { width: min(240px, 100%); }
+.filters select { width: auto; max-width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(235px, 100%), 1fr)); gap: 16px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 13px; }
+.card { overflow: hidden; display: flex; flex-direction: column; }
+.card-body { display: flex; flex-direction: column; gap: 9px; padding: 16px; flex: 1; }
+.card-body p { overflow-wrap: anywhere; }
+.card-body .actions { margin-top: auto; padding-top: 6px; }
+
+.catalog-content { margin-top: 32px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 620px) {
+  .hero { min-height: 235px; }
+  .hero-art { opacity: .45; }
+}

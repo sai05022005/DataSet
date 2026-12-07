@@ -1,0 +1,20 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const productController_1 = require("./productController");
+const productValidation_1 = require("./productValidation");
+const authenticateAccessToken_1 = require("../../middleware/authenticateAccessToken");
+const authorizeRoles_1 = require("../../middleware/authorizeRoles");
+const validateRequest_1 = require("../../middleware/validateRequest");
+const asyncHandler_1 = require("../../utils/asyncHandler");
+const productController_2 = require("./productController");
+const productController_3 = require("./productController");
+const router = (0, express_1.Router)();
+router.post("/", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("admin", "supplier"), productValidation_1.createProductValidation, validateRequest_1.validateRequest, (0, asyncHandler_1.asyncHandler)(productController_1.createProductController));
+router.get("/", (0, asyncHandler_1.asyncHandler)(productController_1.getProductsController));
+router.get("/:id", (0, asyncHandler_1.asyncHandler)(productController_2.getProductByIdController));
+router.patch("/:id", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("admin", "supplier"), (0, asyncHandler_1.asyncHandler)(productController_3.updateProductController));
+router.patch("/:id/inventory", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("admin", "supplier"), (0, asyncHandler_1.asyncHandler)(productController_3.updateInventoryController));
+router.delete("/:id", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("admin", "supplier"), (0, asyncHandler_1.asyncHandler)(productController_3.deleteProductController));
+exports.default = router;
+//# sourceMappingURL=productRoutes.js.map

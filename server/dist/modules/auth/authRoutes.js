@@ -1,0 +1,25 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const express_validator_1 = require("express-validator");
+const authController_1 = require("./authController");
+const authValidation_1 = require("./authValidation");
+const validateRequest_1 = require("../../middleware/validateRequest");
+const authenticateAccessToken_1 = require("../../middleware/authenticateAccessToken");
+const asyncHandler_1 = require("../../utils/asyncHandler");
+const authController_2 = require("./authController");
+const authController_3 = require("./authController");
+const authController_4 = require("./authController");
+const authorizeRoles_1 = require("../../middleware/authorizeRoles");
+const router = (0, express_1.Router)();
+router.post("/register", authValidation_1.registerValidation, validateRequest_1.validateRequest, (0, asyncHandler_1.asyncHandler)(authController_1.registerController));
+router.post("/login", authValidation_1.loginValidation, validateRequest_1.validateRequest, (0, asyncHandler_1.asyncHandler)(authController_1.loginController));
+router.get("/profile", authenticateAccessToken_1.authenticateAccessToken, (0, asyncHandler_1.asyncHandler)(authController_1.getProfileController));
+router.post("/refresh", (0, asyncHandler_1.asyncHandler)(authController_2.refreshController));
+router.post("/logout", (0, asyncHandler_1.asyncHandler)(authController_3.logoutController));
+router.get("/supplier-application", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("customer", "supplier"), (0, asyncHandler_1.asyncHandler)(authController_4.getSupplierApplicationController));
+router.post("/supplier-application", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("customer"), (0, authValidation_1.supplierDetailsValidation)(), validateRequest_1.validateRequest, (0, asyncHandler_1.asyncHandler)(authController_4.submitSupplierApplicationController));
+router.get("/supplier-applications", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("admin"), (0, asyncHandler_1.asyncHandler)(authController_4.listSupplierApplicationsController));
+router.patch("/supplier-applications/:id", authenticateAccessToken_1.authenticateAccessToken, (0, authorizeRoles_1.authorizeRoles)("admin"), (0, express_validator_1.param)("id").isInt({ min: 1 }), (0, express_validator_1.body)("status").isString().bail().isIn(["approved", "rejected"]), (0, express_validator_1.body)("reason").if((0, express_validator_1.body)("status").equals("rejected")).isString().bail().trim().isLength({ min: 1, max: 500 }), validateRequest_1.validateRequest, (0, asyncHandler_1.asyncHandler)(authController_4.reviewSupplierApplicationController));
+exports.default = router;
+//# sourceMappingURL=authRoutes.js.map
