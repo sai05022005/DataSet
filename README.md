@@ -65,5 +65,9 @@ You can rerun the seed command without resetting existing demo products or their
 | --- | --- |
 | `server/` | `npm run build` compiles the API. `npm start` runs it from `server/` with the OpenAPI YAML at `src/docs/openapi.yaml`. |
 | `server/` | `npm test` runs the Jest integration tests against a fresh in-memory SQLite database for each suite. |
+<<<<<<< HEAD
 | `frontend/` | `npm run build` builds to `dist/`. `npm run preview` serves that build with the same local API proxy. |
 "# Jobby-App" 
+=======
+| `frontend/` | `npm run build` builds to `dist/`. `npm run preview` serves that build with the same local API proxy. |
+>>>>>>> 3e89e8bee06c4247ca7a821560c602f69f07767c
